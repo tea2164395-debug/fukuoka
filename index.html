@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>福岡中学校「子ども主体の学び」自律的な学び授業改善支援ポータル</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js for beautiful analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+    body {
+      font-family: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <!-- Header Banner (Bright Light-Theme) -->
+  <header class="bg-white border-b border-slate-200 shadow-sm relative overflow-hidden">
+    <div class="absolute inset-0 opacity-40 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold mb-2 border border-blue-100">
+            <span class="inline-block w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+            令和8年度 福岡市教育委員会 研究指定校
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">子どもを主体とした深い学びの創造</h1>
+          <p class="text-slate-500 text-sm mt-1 font-medium flex items-center gap-2">
+            <span>福岡市立福岡中学校</span>
+            <span class="text-slate-600">|自律的な学び授業改善ポータルサイト|</span>
+            <span class="text-blue-600 font-bold">全体総論ダイジェスト</span>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 self-start md:self-auto">
+          <!-- Google Drive Manual V2 Link (Highlighted) -->
+          <a href="teacher_guide_v2.pdf" target="_blank" rel="noopener noreferrer" 
+             class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow-md transition-all transform hover:-translate-y-0.5">
+            <i class="fa-solid fa-file-pdf text-base"></i>
+            <span>手引き(第2版)PDFを開く</span>
+            <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+          </a>
+          <div class="bg-slate-100 p-2 rounded-xl border border-slate-200 text-right hidden sm:block">
+            <p class="text-[10px] text-slate-500 leading-none">福岡市立福岡中学校</p>
+            <p class="text-xs font-bold text-slate-800 mt-1 leading-none">教師用手引き［第2版］準拠</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Quick Navigation (Modified to prevent horizontal scrolling) -->
+  <div class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-2 gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button onclick="scrollToSection('concept')" class="px-2.5 py-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition-all flex items-center gap-1.5 border border-transparent hover:border-slate-200">
+            <i class="fa-solid fa-lightbulb text-amber-500"></i>
+            <span>理念と定義</span>
+          </button>
+          <button onclick="scrollToSection('levels')" class="px-2.5 py-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition-all flex items-center gap-1.5 border border-transparent hover:border-slate-200">
+            <i class="fa-solid fa-stairs text-blue-500"></i>
+            <span>ロードマップ(5段階)</span>
+          </button>
+          <button onclick="scrollToSection('deeplearning')" class="px-2.5 py-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition-all flex items-center gap-1.5 border border-transparent hover:border-slate-200">
+            <i class="fa-solid fa-brain text-indigo-500"></i>
+            <span>5つの視点</span>
+          </button>
+          <button onclick="scrollToSection('choices')" class="px-2.5 py-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition-all flex items-center gap-1.5 border border-transparent hover:border-slate-200">
+            <i class="fa-solid fa-arrows-split-up-and-left text-emerald-500"></i>
+            <span>3つの「選択」</span>
+          </button>
+          <button onclick="scrollToSection('tactics')" class="px-2.5 py-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition-all flex items-center gap-1.5 border border-transparent hover:border-slate-200">
+            <i class="fa-solid fa-comments text-purple-500"></i>
+            <span>問いの工夫</span>
+          </button>
+          <button onclick="scrollToSection('selfcheck')" class="px-2.5 py-1.5 text-xs sm:text-sm font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition-all flex items-center gap-1.5 border border-transparent hover:border-slate-200">
+            <i class="fa-solid fa-clipboard-check text-cyan-600"></i>
+            <span>授業セルフチェック</span>
+          </button>
+          <button onclick="scrollToSection('planner')" class="bg-blue-600 text-white px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg hover:bg-blue-500 transition-all flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-sliders"></i>
+            <span>授業設計プランナー</span>
+          </button>
+        </div>
+        <div class="hidden xl:flex items-center gap-2 text-xs text-slate-500 font-semibold bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+          <span>更新日:2026/6/25</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcement Banner for Public Open Lesson (公開授業バナー) -->
+  <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-900 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-start md:items-center gap-3">
+          <div class="bg-white/20 p-2 rounded-lg text-slate-950">
+            <i class="fa-solid fa-calendar-days text-xl"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-slate-950 text-amber-400 text-[10px] font-black tracking-wider uppercase px-2 py-0.5 rounded">
+                事前告知
+              </span>
+              <h4 class="font-extrabold text-sm sm:text-base text-slate-950">
+                子どもを主体とした学びの推進事業指定校 公開授業
+              </h4>
+            </div>
+            <p class="text-xs text-slate-900 font-medium mt-0.5">
+              <span class="font-bold underline">日時：2026年11月19日（木）午後</span> | 後日、市内の学校には福岡市教育委員会経由のインフォメーションにて一次案内を配布予定です。
+            </p>
+          </div>
+        </div>
+        <!-- Collapsible / Expanded details in badge -->
+        <div class="flex flex-wrap gap-1.5 items-center bg-white/20 p-2 rounded-xl border border-white/20 text-slate-950 text-2xs font-semibold">
+          <span class="bg-slate-950 text-white px-1.5 py-0.5 rounded font-bold">内容</span>
+          <span>基調講演：山本朋弘 教授（中村学園大学）</span>
+          <span class="text-slate-700">|</span>
+          <span>研究授業　1年：国語</span>
+          <span class="text-slate-700">|</span>
+          <span>2年：英語</span>
+          <span class="text-slate-700">|</span>
+          <span>3年：理科</span>
+          <span class="text-slate-700">|</span>
+          <span>協議会/ICT・AI体験</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Layout -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- Slogan Banner Cards (Lightened Up) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white border border-slate-200 border-l-4 border-l-amber-500 p-5 rounded-r-xl shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-start gap-3">
+          <span class="bg-amber-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-black shrink-0 text-sm">01</span>
+          <div>
+            <h3 class="font-bold text-slate-800 text-base">やりたいをみつける</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              子どもが自ら問いを立て、学ぶ目的を掴むフェーズ。動機付けと課題設定の工夫により、学習意欲を芽生えさせます。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white border border-slate-200 border-l-4 border-l-blue-500 p-5 rounded-r-xl shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-start gap-3">
+          <span class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-black shrink-0 text-sm">02</span>
+          <div>
+            <h3 class="font-bold text-slate-800 text-base">やりたいをかなえる</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              適切な学習手段や方法を選び、実際に実行するフェーズ。多様な学習形態や教材を複線的に配置し、活動を支えます。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white border border-slate-200 border-l-4 border-l-emerald-500 p-5 rounded-r-xl shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-start gap-3">
+          <span class="bg-emerald-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-black shrink-0 text-sm">03</span>
+          <div>
+            <h3 class="font-bold text-slate-800 text-base">どのようにしてかなえるか</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              学習プロセスを自ら調整・評価し、改善していくメタ認知のフェーズ。ふり返りを通じ、自律的な修正能力を養います。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: Concept & Definitions -->
+    <section id="concept" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-20">
+      <div class="bg-slate-100 border-b border-slate-200 p-5 text-slate-900 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="p-2 bg-blue-50 rounded-lg text-blue-600 border border-blue-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-black tracking-tight text-slate-900">総論：私たちが目指す「自律的な学習者」とは</h2>
+            <p class="text-xs text-slate-500">「自らの力で舵取りができる子どもたち」の具体定義</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold bg-blue-50 text-blue-800 px-3 py-1 rounded-full border border-blue-100">第1部: 理論編</span>
+      </div>
+      
+      <div class="p-6 sm:p-8 space-y-8">
+        <!-- Main Message -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 md:p-6 flex flex-col md:flex-row items-center gap-6">
+          <div class="w-full md:w-2/3 space-y-4">
+            <div class="text-blue-900 font-black text-xl leading-snug">
+              「一斉指導による『4つの同じ』から、子ども自身が舵を握る『複線的授業』へ」
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              これまで学校は、全員が「同じ課題」「同じ教材」「同じペース」「同じ結論（4つの同じ）」にたどり着く指導を基本としてきました。しかし、子どもたちが将来予測困難な社会を切り拓くには、<strong>「自分の今必要な学びは何か」を自分で分析し、選択し、調整する力＝『自律的な学習能力』</strong>が不可欠です。
+            </p>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              福岡中学校が目指す「子どもを主体とした学び」とは、一斉授業を否定するものではありません。教師が適切な「選択肢」を用意・管理する中で、子どもが自分の実態に合わせて学びをデザインしていく段階的シフトです。
+            </p>
+          </div>
+          <div class="w-full md:w-1/3 bg-gradient-to-br from-slate-100 to-slate-200 text-slate-900 border border-slate-300 rounded-xl p-5 flex flex-col justify-between h-full min-h-[180px] shadow-sm">
+            <div class="space-y-2">
+              <span class="text-blue-700 text-xs font-bold tracking-widest uppercase">福岡中が掲げる使命</span>
+              <p class="text-base font-extrabold leading-relaxed text-slate-800">「自らの力で舵取りができる子どもたちを育てたい」</p>
+            </div>
+            <div class="border-t border-slate-300 pt-3 mt-4">
+              <p class="text-xs text-slate-600">
+                多様な生き方を示す子どもたち一人ひとりに寄り添い、教師も指導のバリエーションを広げる。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Defining Self-Regulated Learners (3 Elements) -->
+        <div class="space-y-4">
+          <h3 class="text-sm font-black text-slate-800 flex items-center gap-2">
+            <span class="w-1.5 h-4 bg-blue-600 rounded-full"></span>
+            自律的な学習者を構成する「3つの力」
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="border border-slate-200 rounded-xl p-5 bg-white relative hover:border-blue-300 hover:shadow-sm transition-all">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="p-2 bg-blue-50 rounded-lg text-blue-600">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm">① メタ認知（現状把握能力）</h4>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                「自分は今、何が分かっていて、何が課題なのか」を客観的に認識する力。自分の現在の理解度を客観視し、次にとるべき学習行動を考えます。
+              </p>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-5 bg-white relative hover:border-amber-300 hover:shadow-sm transition-all">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="p-2 bg-amber-50 rounded-lg text-amber-600">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 0-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm">② 方法知（自己調整力）</h4>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                「この目標を達成するために、誰と、どんなツール（教材・動画・AI・プリント）を使って、どう学ぶのが最適か」を自分で選択し調整する力。
+              </p>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-5 bg-white relative hover:border-emerald-300 hover:shadow-sm transition-all">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="p-2 bg-emerald-50 rounded-lg text-emerald-600">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm">③ リソース管理（時間・環境管理）</h4>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                学習ペースを自分でマネジメントし、必要に応じて他者に支援を求めたり（協働学習の選択）、集中できる環境を整えたりする力。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Levels of Learning (5段階化 - Light Style) -->
+    <section id="levels" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-20">
+      <div class="bg-slate-100 border-b border-slate-200 p-5 text-slate-950 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="p-2 bg-blue-50 border border-blue-100 text-blue-600 rounded-lg">
+            <i class="fa-solid fa-stairs text-lg"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-black tracking-tight text-slate-900">自律化ロードマップ：授業づくりの5段階ステップ</h2>
+            <p class="text-xs text-slate-500">「4つの同じ」を段階的に切り崩す、現実的で持続可能なスモールステップ指標</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full border border-emerald-100">ステップ指標</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-8">
+        <p class="text-sm text-slate-600 leading-relaxed">
+          「4つの同じ」を一度に崩す「自由進度学習（Lv.4）」はいきなり目指すと生徒が混乱します。
+          そのため、一斉指導（Lv.1・2）から、徐々に選択の余地を開放する<strong>「Lv.2.5：部分選択（ミニマム複線型）」</strong>や、教師の想定管理内で生徒が自律決定する**「Lv.3：複線型授業」**を間に挟むアプローチを推奨します。
+        </p>
+
+        <!-- Levels grid / visual process -->
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 relative">
+          <!-- Level 1 -->
+          <div class="border border-slate-200 rounded-xl p-5 bg-slate-50 flex flex-col justify-between relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-12 h-12 bg-slate-200/60 rounded-bl-full flex items-center justify-center font-bold text-slate-500 text-xs font-mono">Lv.1</div>
+            <div>
+              <span class="text-[10px] font-bold text-slate-500 bg-slate-200/60 px-2 py-0.5 rounded">一斉指導</span>
+              <h4 class="font-bold text-slate-800 text-sm mt-2">一斉一律の指導</h4>
+              <p class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                【4つの同じ】がすべて一律。全員が同じスピード、同じプリントを使い、先生の指示の通りに進む。
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200/60 text-[11px] text-slate-500">
+              <strong>教員:</strong> インプット、指示と監視
+            </div>
+          </div>
+
+          <!-- Level 2 -->
+          <div class="border border-slate-200 rounded-xl p-5 bg-slate-50 flex flex-col justify-between relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-12 h-12 bg-blue-100/50 rounded-bl-full flex items-center justify-center font-bold text-blue-600 text-xs font-mono">Lv.2</div>
+            <div>
+              <span class="text-[10px] font-bold text-blue-600 bg-blue-100 px-2 py-0.5 rounded">一部開放</span>
+              <h4 class="font-bold text-slate-800 text-sm mt-2">協働的な時間の設定</h4>
+              <p class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                基本の流れは一律だが、「ここは周りと相談していいよ」「グループで対話しよう」など、活動の一部に対話を開放する。
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200/60 text-[11px] text-slate-500">
+              <strong>教員:</strong> ファシリテーション、見守り
+            </div>
+          </div>
+
+          <!-- Level 2.5 -->
+          <div class="border-2 border-dashed border-cyan-500 rounded-xl p-5 bg-cyan-50/20 flex flex-col justify-between relative overflow-hidden ring-4 ring-cyan-500/5">
+            <div class="absolute top-0 right-0 w-12 h-12 bg-cyan-500 text-white rounded-bl-full flex items-center justify-center font-black text-xs font-mono">Lv.2.5</div>
+            <div>
+              <span class="text-[10px] font-bold text-cyan-700 bg-cyan-100 px-2 py-0.5 rounded">ミニマム複線</span>
+              <h4 class="font-bold text-cyan-950 text-sm mt-2">部分選択の導入</h4>
+              <p class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                基本の流れ（一斉指導）は維持しながら、<strong>「1箇所だけ、1つの選択（例：学習形態のみ）」</strong>を部分的に導入する。
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-cyan-200 text-[11px] text-cyan-600 font-medium">
+              <strong>教員:</strong> 1つの選択肢設計、部分開放
+            </div>
+          </div>
+
+          <!-- Level 3 -->
+          <div class="border-2 border-amber-500 rounded-xl p-5 bg-amber-50/30 flex flex-col justify-between relative overflow-hidden ring-4 ring-amber-500/5">
+            <div class="absolute top-0 right-0 w-12 h-12 bg-amber-500 text-white rounded-bl-full flex items-center justify-center font-black text-xs font-mono">Lv.3</div>
+            <div>
+              <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">本校基準</span>
+              <h4 class="font-bold text-amber-950 text-sm mt-2">3つの選択「複線型」</h4>
+              <p class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                教師が意図的に設計した<strong>「学習形態」「教材」「課題の焦点」の選択肢</strong>に基づき、子どもが自分の実態に合う道を選ぶ。
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-amber-200 text-[11px] text-amber-700 font-semibold">
+              <strong>教員:</strong> コーチング、個別伴走支援
+            </div>
+          </div>
+
+          <!-- Level 4 -->
+          <div class="border border-slate-200 rounded-xl p-5 bg-slate-50 flex flex-col justify-between relative overflow-hidden group opacity-85">
+            <div class="absolute top-0 right-0 w-12 h-12 bg-slate-200/50 rounded-bl-full flex items-center justify-center font-bold text-slate-400 text-xs font-mono">Lv.4</div>
+            <div>
+              <span class="text-[10px] font-bold text-slate-500 bg-slate-200/60 px-2 py-0.5 rounded">完全自律</span>
+              <h4 class="font-bold text-slate-800 text-sm mt-2">自由進度学習</h4>
+              <p class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                単元計画（道路網）とゴールが明示され、生徒が最初から最後まで自分のペース・環境・ツールで学びを進め切る。
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200/60 text-[11px] text-slate-500">
+              <strong>教員:</strong> 進捗見取り、診断的支援
+            </div>
+          </div>
+        </div>
+
+        <!-- Guidance Card on Level 2.5 -->
+        <div class="bg-cyan-50 border border-cyan-200 rounded-xl p-4 flex items-start gap-3">
+          <div class="p-1 text-cyan-600 shrink-0">
+            <i class="fa-solid fa-circle-info text-lg"></i>
+          </div>
+          <div class="text-xs text-cyan-800 space-y-1">
+            <p class="font-bold">【ステップ解説】新ステップ：Lv.2.5「部分選択（ミニマム複線型）」がなぜ大切か？</p>
+            <p class="leading-relaxed">
+              「一斉指導」から「3つの自由選択（Lv.3）」へいきなり進むと、教師側の教材準備負荷や生徒が選ぶことに迷うリスクが高まります。
+              Lv.2.5では、普段の一斉指導の中に<strong>「今日の後半15分だけ、プリントかQubena（AIドリル）か好きな方で演習して良いよ」というように、1要素・短時間のプチ選択</strong>を提示します。これにより、教師と生徒の双方が「選択と決定」に少しずつ習熟することができます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Deep Learning 5 Perspectives (山本教授の助言 - Light/Bright design) -->
+    <section id="deeplearning" class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 relative overflow-hidden scroll-mt-20">
+      <div class="absolute top-0 right-0 p-4 opacity-5 text-slate-300">
+        <i class="fa-solid fa-brain text-[180px]"></i>
+      </div>
+      <div class="relative z-10 space-y-6">
+        <div class="border-b border-slate-200 pb-4">
+          <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold mb-2 border border-blue-100">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            活動あって学びなしの克服
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">山本朋弘教授からの助言：深い学びを実現する「5つの視点」</h2>
+          <p class="text-xs text-slate-500 mt-1">
+            生徒にただ選択肢を委ねるだけでは、単なる作業の楽しさに終始する「活動あって学びなし」に陥ります。それを防ぎ、確かな認知的学力形成に繋げるために、指導計画へ次の「5つの視点」を確実に組み込みましょう。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <!-- Perspective 1 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:border-slate-300 hover:bg-slate-100/50 transition-colors">
+            <div>
+              <div class="text-xs font-black text-blue-600 mb-1">視点 01</div>
+              <h3 class="font-bold text-sm text-slate-800 mb-2">見通しをもつ</h3>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                単元や本時の学習のゴール、学びのプロセスを自ら意識しているか。
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-slate-200 text-[10px] text-slate-400 font-bold">
+              自律の起点
+            </div>
+          </div>
+
+          <!-- Perspective 2 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:border-slate-300 hover:bg-slate-100/50 transition-colors">
+            <div>
+              <div class="text-xs font-black text-blue-600 mb-1">視点 02</div>
+              <h3 class="font-bold text-sm text-slate-800 mb-2">問いを立てる</h3>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                提示された課題ではなく、自分のこととして「自ら問い」を構築できているか。
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-slate-200 text-[10px] text-slate-400 font-bold">
+              内発的動機
+            </div>
+          </div>
+
+          <!-- Perspective 3 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:border-slate-300 hover:bg-slate-100/50 transition-colors">
+            <div>
+              <div class="text-xs font-black text-blue-600 mb-1">視点 03</div>
+              <h3 class="font-bold text-sm text-slate-800 mb-2">選択する</h3>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                自己の状況（理解度・関心）に応じて環境、手段、課題を決定しているか。
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-slate-200 text-[10px] text-slate-400 font-bold">
+              自己調整の実行
+            </div>
+          </div>
+
+          <!-- Perspective 4 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:border-slate-300 hover:bg-slate-100/50 transition-colors">
+            <div>
+              <div class="text-xs font-black text-blue-600 mb-1">視点 04</div>
+              <h3 class="font-bold text-sm text-slate-800 mb-2">協働する</h3>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                他者との対話や多様な視点との関わりの中で、自分の考えを深めているか。
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-slate-200 text-[10px] text-slate-400 font-bold">
+              深化・再構成
+            </div>
+          </div>
+
+          <!-- Perspective 5 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:border-slate-300 hover:bg-slate-100/50 transition-colors">
+            <div>
+              <div class="text-xs font-black text-blue-600 mb-1">視点 05</div>
+              <h3 class="font-bold text-sm text-slate-800 mb-2">振り返る</h3>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                学んだ内容のみならず、自分の「学習プロセス」を評価・調整しているか。
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-slate-200 text-[10px] text-slate-400 font-bold">
+              メタ認知能力
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs text-slate-600 leading-relaxed flex items-start gap-2.5">
+          <span class="text-blue-600 mt-0.5"><i class="fa-solid fa-circle-info"></i></span>
+          <p>
+            「活動あって学びなし」を打破する最大のキーは、<strong>「振り返り（メタ認知）」</strong>の時間設計にあります。単に学習課題の終了・未完了だけを問うのではなく、子ども自身に「今日の自分の選択と学び方は効果的だったか」を吟味・記述させましょう。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The 3 Recommended Choices -->
+    <section id="choices" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-20">
+      <div class="bg-slate-100 border-b border-slate-200 p-5 text-slate-900 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="p-2 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-black tracking-tight text-slate-900">徹底解説：Lv.3を成功させる「3つの選択」の設計手法</h2>
+            <p class="text-xs text-slate-500">教師の管理下で無理なく生徒の意思決定を支援する仕掛け</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold bg-emerald-50 text-emerald-800 px-3 py-1 rounded-full border border-emerald-100">実践の要（かなめ）</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-8">
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          
+          <!-- Choice 1 Card -->
+          <div class="border border-slate-200 rounded-2xl bg-white shadow-sm overflow-hidden flex flex-col justify-between hover:border-blue-300 transition-colors">
+            <div class="p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold px-3 py-1 bg-blue-50 text-blue-700 rounded-full border border-blue-100">選択①</span>
+                <span class="text-xs text-slate-400 font-semibold">自律しやすい環境を構築</span>
+              </div>
+              <h3 class="text-lg font-black text-slate-800">学習形態の選択</h3>
+              <p class="text-xs text-slate-500 font-medium">誰と、どんなスタイルで学ぶかを生徒自身が選ぶ</p>
+              
+              <div class="bg-blue-50/30 p-4 rounded-xl border border-blue-100 space-y-2">
+                <p class="text-xs font-bold text-blue-900">【授業での具体的な選択肢例】</p>
+                <ul class="text-xs text-blue-950 space-y-1.5 list-disc pl-4 leading-relaxed">
+                  <li>一人でじっくり深く思考する「ソロ席」</li>
+                  <li>近くの仲間と気軽に相談できる「ペア席」</li>
+                  <li>班全員でホワイトボードを囲む「協働班」</li>
+                </ul>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="text-xs font-bold text-slate-700">育成される生徒の資質：</p>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                  「自分が今最も集中できる学習環境は何か、助けが必要かどうか」を判断して自己調整を行う力（方法知、リソース管理能力）。
+                </p>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 text-xs text-slate-600">
+              <strong class="text-blue-700">★アドバイザーの目：</strong>「移動のルール（迷ったらソロに戻る等）」を最初に生徒と約束しておくと、騒がしくなるのを防止できます。
+            </div>
+          </div>
+
+          <!-- Choice 2 Card -->
+          <div class="border border-slate-200 rounded-2xl bg-white shadow-sm overflow-hidden flex flex-col justify-between hover:border-amber-300 transition-colors">
+            <div class="p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold px-3 py-1 bg-amber-50 text-amber-700 rounded-full border border-amber-100">選択②</span>
+                <span class="text-xs text-slate-400 font-semibold">最適なツールを見定める</span>
+              </div>
+              <h3 class="text-lg font-black text-slate-800">学習材・コースの選択</h3>
+              <p class="text-xs text-slate-500 font-medium">何を使って、どのレベルから学ぶかを生徒が選ぶ</p>
+              
+              <div class="bg-amber-50/30 p-4 rounded-xl border border-amber-100 space-y-2">
+                <p class="text-xs font-bold text-amber-900">【授業での具体的な選択肢例】</p>
+                <ul class="text-xs text-amber-950 space-y-1.5 list-disc pl-4 leading-relaxed">
+                  <li>基本概念を徹底定着させる「基礎徹底コース」</li>
+                  <li>応用記述や活用課題に挑戦する「発展応用コース」</li>
+                  <li>「教科書/紙のワーク」vs「NHK for School動画」vs「Qubena等のAIドリル」</li>
+                </ul>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="text-xs font-bold text-slate-700">育成される生徒の資質：</p>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                  自分の現在の習熟度を客観的に評価（自己評価・メタ認知）し、目標達成に直結する最適な道具を選択する力。
+                </p>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 text-xs text-slate-600">
+              <strong class="text-amber-700">★アドバイザーの目：</strong>「迷ったらどっちからでもスタートして良い。途中で切り替えてOK」とする柔軟性がメタ認知を鍛えます。
+            </div>
+          </div>
+
+          <!-- Choice 3 Card -->
+          <div class="border border-slate-200 rounded-2xl bg-white shadow-sm overflow-hidden flex flex-col justify-between hover:border-emerald-300 transition-colors">
+            <div class="p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100">選択③</span>
+                <span class="text-xs text-slate-400 font-semibold">自らの苦手や強みに特化</span>
+              </div>
+              <h3 class="text-lg font-black text-slate-800">課題の焦点の選択</h3>
+              <p class="text-xs text-slate-500 font-medium">課題のどの局面に最も力点を置くかを生徒が選ぶ</p>
+              
+              <div class="bg-emerald-50/30 p-4 rounded-xl border border-emerald-100 space-y-2">
+                <p class="text-xs font-bold text-emerald-900">【授業での具体的な選択肢例】</p>
+                <ul class="text-xs text-emerald-950 space-y-1.5 list-disc pl-4 leading-relaxed">
+                  <li>理科：「実験結果を細かく分析する」vs「考察を表現する方法を極める」</li>
+                  <li>国語：「描写の意味を深く分析する」vs「全体構成の意図を分析する」</li>
+                  <li>英語：「重要語句や表現を確実に習得する」vs「対話形式で相手に伝える練習に比重を置く」</li>
+                </ul>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="text-xs font-bold text-slate-700">育成される生徒の資質：</p>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                  単元目標全体のなかで、今の自分が不足している要素を特定し、補強すべき課題を分析して学習活動を焦点化する力。
+                </p>
+              </div>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 text-xs text-slate-600">
+              <strong class="text-emerald-700">★アドバイザーの目：</strong>これは「教科特有の見方・考え方」を十分共有した上で実践することで、驚くほど学びが深まります。
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Instruction & Facilitation (Questioning) -->
+    <section id="tactics" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-20">
+      <div class="bg-slate-100 border-b border-slate-200 p-5 text-slate-900 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="p-2 bg-purple-50 text-purple-700 border border-purple-100 rounded-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          </div>
+          <div>
+            <h2 class="text-lg font-black tracking-tight text-slate-900">第二部：明日から使える「問いの工夫」と見守り原則</h2>
+            <p class="text-xs text-slate-500">指示命令を「問いかけ（ファシリテーション）」に変換し自律を促す</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold bg-purple-50 text-purple-800 px-3 py-1 rounded-full border border-purple-100">実践編（教師の関わり）</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Left: Shift of Questioning -->
+          <div class="space-y-4">
+            <h3 class="font-extrabold text-blue-900 text-sm flex items-center gap-2">
+              <span class="w-1.5 h-4 bg-purple-600 rounded-full"></span>
+              教師の「指示（命令・統制）」から「問いかけ（自律促進）」への変換
+            </h3>
+            <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm bg-white">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+                  <tr>
+                    <th class="p-3 w-1/2 border-r border-slate-200">これまでの指示（管理型・一律）</th>
+                    <th class="p-3 w-1/2 bg-purple-50/50 text-purple-950">これからの問いかけ（自律・メタ認知型）</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="p-3 text-slate-600 border-r border-slate-200">「教科書の15ページを開いて、例題を解きなさい」</td>
+                    <td class="p-3 bg-purple-50/10 text-purple-900 font-medium">「まず基本例題に挑む？それともQubenaの動画を見てから始める？どっちからいく？」</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 text-slate-600 border-r border-slate-200">「静かにしなさい！班で集まって答えを合わせなさい」</td>
+                    <td class="p-3 bg-purple-50/10 text-purple-900 font-medium">「ここは自分一人でやりたいタイミングかな？それとも誰かと知恵を合わせたい場面かな？」</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 text-slate-600 border-r border-slate-200">「はい、全員手を止めて。答えはこうなります」</td>
+                    <td class="p-3 bg-purple-50/10 text-purple-900 font-medium">「自分なりの結論を出せた？まだ途中という人は、何が解決すれば結論までいけそう？」</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 text-slate-600 border-r border-slate-200">「わからなかった人は放課後補習に来なさい」</td>
+                    <td class="p-3 bg-purple-50/10 text-purple-900 font-medium">「自分のつまずきポイントはどこだと思う？何があれば、次のステップに進めそうかな？」</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Guidance Principles -->
+          <div class="space-y-4">
+            <h3 class="font-extrabold text-blue-900 text-sm flex items-center gap-2">
+              <span class="w-1.5 h-4 bg-purple-600 rounded-full"></span>
+              複線型授業中の「教師の立ち回り」3つの鉄則
+            </h3>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                <span class="bg-purple-600 text-white w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+                <div>
+                  <h4 class="font-bold text-slate-800 text-xs">「手出し」ではなく「見取り・コーチング」</h4>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                    沈黙や立ち止まりを不安に思ってすぐにヒントを与えず、「今、どんな作戦を考えている？」と現状のメタ認知を支援する声をかける。
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                <span class="bg-purple-600 text-white w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+                <div>
+                  <h4 class="font-bold text-slate-800 text-xs">「迷子」を見つける・駆け込む場所をつくる</h4>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                    自分で選べずに止まっている子どもに対し、「迷ったら、一度基本プリントを手を動かすところからやってみようか」と選択のシェルター（逃げ場）を示す。
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                <span class="bg-purple-600 text-white w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+                <div>
+                  <h4 class="font-bold text-slate-800 text-xs">終末10分の「メタふり返り」時間を保障する</h4>
+                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                    分かった・わからないの記述だけでなく、「自分の選んだ手段（学習形態や学習材）は適切だったか？」というプロセスそのもののふり返りを実施する。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Self-Check System Integration (セルフチェックシステム連携 - Light Style) -->
+    <section id="selfcheck" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-20">
+      <div class="bg-slate-100 border-b border-slate-200 p-5 text-slate-900 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="p-2 bg-cyan-50 border border-cyan-200 rounded-lg text-cyan-600">
+            <i class="fa-solid fa-square-poll-horizontal text-xl"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-black tracking-tight text-slate-900">「自律的な学びのセルフチェックシステム」連携</h2>
+            <p class="text-xs text-slate-500">教員の手引き[第2版]に準拠。教員の自己評価 ＆ 生徒アンケートをAIクロス分析する推進用ツール</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold bg-cyan-50 text-cyan-800 px-3 py-1 rounded-full border border-cyan-100">評価システム</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Column A -->
+          <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-cyan-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-black shadow-sm">A</span>
+              <h4 class="font-bold text-sm text-cyan-800">安心して挑戦できる環境</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              間違えても大丈夫という学級内の雰囲気（心理的安全性）や、失敗を「次の学び」への鍵と捉える指導・対人環境をアンケート指標から分析。
+            </p>
+          </div>
+
+          <!-- Column B -->
+          <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-cyan-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-black shadow-sm">B</span>
+              <h4 class="font-bold text-sm text-cyan-800">主体的な学びのデザイン</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              今回の手引きの根観である「部分選択(Lv.2.5)」や「3つの選択(Lv.3)」などの授業構成設計、振り返りの質の担保を評価指標として測定。
+            </p>
+          </div>
+
+          <!-- Column C -->
+          <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-cyan-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs font-black shadow-sm">C</span>
+              <h4 class="font-bold text-sm text-cyan-800">学びを広げ支えるICT・AI</h4>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Qubena等のAIドリルや各種学習管理アプリ、NotebookLMによる対話活動、1人1端末が個々の実態に寄り添うツールとして機能しているかを評価。
+            </p>
+          </div>
+        </div>
+
+        <!-- Connection Card -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+          <div class="space-y-3 md:max-w-2xl">
+            <div class="inline-flex items-center gap-2 bg-cyan-50 text-cyan-800 px-2.5 py-1 rounded text-xs font-bold border border-cyan-100">
+              クロス集計 ＆ 進捗スコアAI自動診断
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              自律的な学びのセルフチェックシステム (GASアプリケーション)
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              本手引きに準拠して開発されたチェック回答ツールです。教員向けの「自身の授業デザイン進捗診断」に加え、<strong>生徒が回答した「学びの実感アンケート」の回答とマッチングしたクロス集計</strong>が可能です。「自律を促しているつもり」と「生徒の学びの受け取り方」の誤差をAIが可視化します。
+            </p>
+            <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl text-xs text-amber-900 space-y-1">
+              <p class="font-bold"><i class="fa-solid fa-triangle-exclamation"></i> 【注意】システム利用時におけるログイン方法：</p>
+              <p class="text-slate-800">① ログインには、<strong>事前に登録されている学校指定メールアドレスのみ</strong>ご利用いただけます。</p>
+              <p class="text-slate-800">② 初期パスワードは一律で <strong><span class="bg-amber-500 text-slate-950 px-1.5 py-0.5 rounded font-mono font-bold">password</span></strong> に設定されています。ログイン後、個別パスワードに変更してください。</p>
+            </div>
+          </div>
+          
+          <div class="shrink-0 w-full md:w-auto">
+            <a href="https://script.google.com/a/macros/fuku-c.ed.jp/s/AKfycbxXG5YI1cE19U7cxiFf49GeO65wMRhtpwxr_sgjDSSDUNYbIjJLwnl84IVUeNuXaunN/exec" target="_blank" rel="noopener noreferrer" 
+               class="w-full text-center block bg-cyan-600 hover:bg-cyan-500 text-white font-black text-sm px-6 py-4 rounded-xl transition-all shadow-lg hover:shadow-cyan-500/10 flex items-center justify-center gap-2">
+              <span>チェックシステムを起動</span>
+              <i class="fa-solid fa-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 7: Dynamic Lesson Planner Simulator (Bright White Style) -->
+    <section id="planner" class="bg-white text-slate-800 rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-20">
+      <div class="bg-slate-100 border-b border-slate-200 p-6 text-slate-900 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="p-2 bg-blue-50 text-blue-600 border border-blue-100 rounded-lg">
+            <i class="fa-solid fa-sliders text-xl"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-black tracking-tight text-slate-900 font-bold">即実践！複線型（Lv.3/Lv.2.5）授業設計シミュレーター</h2>
+            <p class="text-xs text-slate-500 mt-0.5">教材や学習形態を入力・選択し、明日使える指導案とご自身のNotebookLM連携をブラウザ保存する</p>
+          </div>
+        </div>
+        <span class="text-xs font-semibold bg-blue-50 text-blue-800 px-3 py-1 rounded-full border border-blue-100">設計・連携ツール</span>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        
+        <!-- NotebookLM Custom Link Config -->
+        <div class="bg-purple-50 border border-purple-100 rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-purple-600 text-white px-2 py-1 rounded text-xs font-bold shadow-sm">
+                <i class="fa-solid fa-link"></i> NotebookLM連携
+              </span>
+              <h4 class="font-bold text-xs text-purple-900">ご自身の「NotebookLM」ノートブック共有URLの設定</h4>
+            </div>
+            <span class="text-[10px] text-purple-700 font-medium">ご自身で作成したノートブックのURLを貼り付けるとブラウザに記憶され、プランの深化に利用可能になります。</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="notebooklm-url" type="url" placeholder="https://notebooklm.google.com/notebook/..." class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" oninput="saveNotebookUrl()">
+            <button onclick="clearNotebookUrl()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 px-3.5 py-1.5 rounded-lg transition-colors border border-slate-300">リセット</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Inputs Column -->
+          <div class="space-y-5">
+            <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
+              <span class="w-1.5 h-4 bg-blue-500 rounded-full"></span>
+              ステップ①：授業情報を入力する
+            </h3>
+            
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs text-slate-500 font-bold mb-1">対象教科・学年・単元名</label>
+                <input id="plan-unit" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" value="中1理科 「物質のすがた（気体の発生）」">
+              </div>
+              
+              <div>
+                <label class="block text-xs text-slate-500 font-bold mb-1">本時の学習目標（ゴール）</label>
+                <input id="plan-goal" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" value="各種気体の発生方法と性質の違いについて説明できるようにする。">
+              </div>
+
+              <!-- Options check -->
+              <div>
+                <label class="block text-xs text-slate-500 font-bold mb-2">導入する「選択肢」の設計</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 p-2.5 rounded-lg cursor-pointer hover:border-blue-500 hover:bg-blue-50/20 transition-colors">
+                    <input id="opt-style" type="checkbox" checked class="rounded text-blue-600 focus:ring-blue-500 bg-white border-slate-300">
+                    <span class="text-xs font-bold text-slate-700">① 学習形態の選択</span>
+                  </label>
+                  <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 p-2.5 rounded-lg cursor-pointer hover:border-blue-500 hover:bg-blue-50/20 transition-colors">
+                    <input id="opt-tool" type="checkbox" checked class="rounded text-blue-600 focus:ring-blue-500 bg-white border-slate-300">
+                    <span class="text-xs font-bold text-slate-700">② 教材ツールの選択</span>
+                  </label>
+                  <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 p-2.5 rounded-lg cursor-pointer hover:border-blue-500 hover:bg-blue-50/20 transition-colors">
+                    <input id="opt-focus" type="checkbox" class="rounded text-blue-600 focus:ring-blue-500 bg-white border-slate-300">
+                    <span class="text-xs font-bold text-slate-700">③ 課題の焦点の選択</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-slate-500 font-bold mb-1">提供する学習ツール例（カンマ区切り）</label>
+                  <input id="plan-tools" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" value="実験実習ワーク, AIドリル(Qubena), 実験動画解説">
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 font-bold mb-1">用意する救済策・シェルター</label>
+                  <input id="plan-shelter" type="text" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" value="つまずきに答える教師ブース、基本確認プリント">
+                </div>
+              </div>
+
+              <div class="pt-2">
+                <button onclick="generatePlan()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-black text-xs py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                  <span>指導案構成案（複線型モデル）を自動生成する</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outputs Column -->
+          <div class="flex flex-col justify-between">
+            <div class="space-y-4 flex-grow flex flex-col">
+              <h3 class="font-bold text-sm text-slate-700 flex items-center gap-2 justify-between">
+                <span class="flex items-center gap-2">
+                  <span class="w-1.5 h-4 bg-blue-500 rounded-full"></span>
+                  ステップ②：出力された授業デザイン略案
+                </span>
+                <button onclick="copyToClipboard()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-600 px-2.5 py-1 rounded border border-slate-300 transition-colors flex items-center gap-1">
+                  <i class="fa-regular fa-copy"></i>
+                  <span>テキストコピー</span>
+                </button>
+              </h3>
+
+              <div id="output-area" class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex-grow text-xs leading-relaxed space-y-4 overflow-y-auto text-slate-800 max-h-[420px] custom-scrollbar">
+                <p class="text-slate-400 italic text-center py-12">上のフォームに入力し、「自動生成する」ボタンを押すと、福岡中準拠の授業略案が出力されます。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advisor's Encouraging Message -->
+    <div class="bg-gradient-to-r from-blue-500 via-indigo-600 to-indigo-700 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 shadow-sm border border-indigo-200">
+      <div class="shrink-0 bg-white/10 p-4 rounded-full border border-white/15">
+        <svg class="w-10 h-10 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div class="space-y-2">
+        <h3 class="font-extrabold text-base text-amber-300">子ども主体の学びの推進アドバイザーより、先生方へエール</h3>
+        <p class="text-xs text-slate-100 leading-relaxed">
+          授業を「子どもを主体とした深い学び」へと転換させる挑戦は、教員自身の指導観・子ども観を新しくすることでもあります。「静かに先生の話を聴き、同じ作業を一様にこなす」従来の教室風景は一見すると統制が取れて美しく見えますが、子どもの脳は必ずしも主体的に動いていません。
+        </p>
+        <p class="text-xs text-slate-200 leading-relaxed">
+          子どもたちが迷い、立ち止まり、自分で『やりたい』を見つけ進みだす瞬間こそ、自律性が育まれている証です。まずは週に1コマ、または単元の一部から、この第2版の手引きを片手に「選択」の仕掛けを仕込んでみませんか。皆さまの目の前の挑戦が、福岡市の子どもたちの未来の舵取りを支えます。
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs space-y-2">
+      <p>福岡市立福岡中学校 「子どもを主体とした学びの推進事業」 校内研究ダイジェスト</p>
+      <p class="text-slate-500">&copy; 2026 Fukuoka City Junior High School. Coached by Prof. Yamamoto (Nakamura Gakuen Univ.) & Advisor Network.</p>
+    </div>
+  </footer>
+
+  <!-- Script for interactivity -->
+  <script>
+    // LocalStorage key definition
+    const LOCAL_NOTEBOOK_KEY = 'fukuoka_jhs_notebooklm_url';
+
+    // Page Load Setup
+    window.onload = function() {
+      // Load saved NotebookLM URL if it exists
+      const savedUrl = localStorage.getItem(LOCAL_NOTEBOOK_KEY);
+      if(savedUrl) {
+        document.getElementById('notebooklm-url').value = savedUrl;
+      }
+      generatePlan();
+    };
+
+    function saveNotebookUrl() {
+      const url = document.getElementById('notebooklm-url').value;
+      localStorage.setItem(LOCAL_NOTEBOOK_KEY, url);
+      // Automatically regenerate output when the URL changes
+      generatePlan();
+    }
+
+    function clearNotebookUrl() {
+      document.getElementById('notebooklm-url').value = '';
+      localStorage.removeItem(LOCAL_NOTEBOOK_KEY);
+      generatePlan();
+    }
+
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function generatePlan() {
+      const unit = document.getElementById('plan-unit').value;
+      const goal = document.getElementById('plan-goal').value;
+      const shelter = document.getElementById('plan-shelter').value;
+      const rawTools = document.getElementById('plan-tools').value;
+      const tools = rawTools.split(',').map(t => t.trim());
+
+      const optStyle = document.getElementById('opt-style').checked;
+      const optTool = document.getElementById('opt-tool').checked;
+      const optFocus = document.getElementById('opt-focus').checked;
+
+      const notebookUrl = document.getElementById('notebooklm-url').value;
+
+      let choicesHTML = "";
+      if(optStyle) {
+        choicesHTML += `<li><strong>【学習形態の選択（環境の調整力）】：</strong>ソロ席、ペア席、協働グループ席を自ら選択。活動中いつでも移動可能とする。</li>`;
+      }
+      if(optTool) {
+        choicesHTML += `<li><strong>【教材・ツールの選択（学習手段選択力）】：</strong>${tools.join(' / ')}。自分の進度や学びの強みに合わせてツールを選ぶ。</li>`;
+      }
+      if(optFocus) {
+        choicesHTML += `<li><strong>【課題の焦点の選択（課題認識能力）】：</strong>「内容理解に集中する」か「分析の深掘り」か、学習のウエイトを生徒個人で選択。</li>`;
+      }
+      if(!optStyle && !optTool && !optFocus) {
+        choicesHTML += `<li><strong>【ミニマム選択】：</strong>Lv.2.5（部分選択型）に基づき、部分的に生徒へ意思決定機会を提供する。</li>`;
+      }
+
+      // Prepare NotebookLM link button dynamic HTML
+      let notebookButtonHTML = "";
+      if (notebookUrl && notebookUrl.trim() !== "") {
+        notebookButtonHTML = `
+          <div class="pt-3 border-t border-slate-200 mt-4 flex flex-col sm:flex-row gap-2 justify-between items-center bg-purple-50 p-3 rounded-lg border border-purple-100">
+            <div class="text-left">
+              <p class="text-[10px] text-purple-700 font-bold">💡 マイNotebookLM連携中</p>
+              <p class="text-[11px] text-slate-700">設定したノートブック（NotebookLM）へ遷移して、この指導案モデルをさらに深化させましょう。</p>
+            </div>
+            <a href="${notebookUrl}" target="_blank" class="shrink-0 inline-flex items-center gap-1.5 bg-purple-600 hover:bg-purple-500 text-white font-bold text-[11px] px-3.5 py-2 rounded-lg transition-all shadow-sm">
+              <i class="fa-solid fa-up-right-from-square text-xs"></i>
+              <span>マイNotebookLMで深める</span>
+            </a>
+          </div>
+        `;
+      } else {
+        notebookButtonHTML = `
+          <div class="pt-3 border-t border-slate-200 mt-4 text-center bg-slate-100 p-3 rounded-lg text-slate-400">
+            <p class="text-[11px] italic">※シミュレーター上の「マイNotebookLM共有リンク」にURLを設定すると、ここに直接アクセスできる専用ボタンが表示されるようになります。</p>
+          </div>
+        `;
+      }
+
+      const outputArea = document.getElementById('output-area');
+      
+      const htmlContent = `
+        <div class="space-y-4">
+          <div class="border-b border-slate-200 pb-2 flex justify-between items-start gap-2">
+            <div>
+              <span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-[10px] font-bold border border-blue-200">福岡中 複線型授業指導案モデル（手引き第2版準拠）</span>
+              <h4 class="text-slate-900 text-xs font-bold mt-1">${unit} 授業構成案</h4>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <p class="text-[10px] text-slate-500 uppercase font-black">① 本時の学習目標（めあて）</p>
+            <p class="text-slate-800 text-xs font-semibold bg-white p-2.5 rounded-lg border border-slate-200">${goal}</p>
+          </div>
+
+          <div class="space-y-1">
+            <p class="text-[10px] text-slate-500 uppercase font-black">② 組み込む「選択肢の仕掛け」</p>
+            <ul class="list-disc pl-4 text-xs space-y-1 text-slate-600">
+              ${choicesHTML}
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-[10px] text-slate-500 uppercase font-black">③ 展開シークエンス（50分設計案）</p>
+            <div class="space-y-2 border-l-2 border-blue-500 pl-3">
+              <div>
+                <p class="text-[11px] font-bold text-amber-700">【導入：見通し・問い】10分：やりたいをみつける（一斉・一律）</p>
+                <p class="text-slate-500 text-[11px]">問いの工夫：「今日のテーマについて、身近な不思議はどこにある？」と問いかけ、ゴールと「道路網（提供ツール一覧）」を確認し見通しを持たせる。</p>
+              </div>
+              <div>
+                <p class="text-[11px] font-bold text-blue-700">【展開：選択・協働】30分：やりたいをかなえる（複線化）</p>
+                <p class="text-slate-500 text-[11px]">生徒は自分で決めた「環境」「手段」のもと学習活動に突入。教員は巡回に徹し、自分で選べずに止まっている『選択迷子』を素早く見つけて「${shelter}」へ誘導する。</p>
+              </div>
+              <div>
+                <p class="text-[11px] font-bold text-emerald-700">【終末：振り返り】10分：どのようにかなえたか（振り返り）</p>
+                <p class="text-slate-500 text-[11px]">メタふり返り：「今日はどんな方法で学びを進めましたか？その方法はあなたに合っていましたか？」の記述を回収し、自己分析を評価する。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 p-3 rounded-lg text-[11px] text-amber-900">
+            <strong>教師用シェルター（逃げ場）設計：</strong>「${shelter}」を後方に設置。主体性のレベルが追いつかない子を、いつでもサポートする体制を作ります。
+          </div>
+
+          <!-- Dynamic NotebookLM integration link -->
+          ${notebookButtonHTML}
+        </div>
+      `;
+
+      outputArea.innerHTML = htmlContent;
+    }
+
+    function copyToClipboard() {
+      const output = document.getElementById('output-area');
+      const textToCopy = output.innerText;
+      
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        const successful = document.execCommand('copy');
+        if(successful) {
+          const origText = output.previousElementSibling.querySelector('button span').innerText;
+          output.previousElementSibling.querySelector('button span').innerText = "コピー完了！";
+          setTimeout(() => {
+            output.previousElementSibling.querySelector('button span').innerText = origText;
+          }, 2000);
+        }
+      } catch (err) {
+        console.error('コピーできませんでした', err);
+      }
+      document.body.removeChild(textarea);
+    }
+  </script>
+</body>
+</html>
